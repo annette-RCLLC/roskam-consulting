@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annette M Roskam, Ed.D. — Educational Consulting</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --teal:       #1E4A5C;
+  --teal-mid:   #2A6478;
+  --teal-light: #E8F3F7;
+  --sand:       #F5EFE4;
+  --sand-dark:  #EDE4D2;
+  --amber:      #D48B2E;
+  --amber-lt:   #F7EDDA;
+  --sage:       #5C7A68;
+  --sage-lt:    #EBF2ED;
+  --ink:        #1A2630;
+  --muted:      #5A6872;
+  --white:      #FFFFFF;
+  --rule:       #C4B99A;
+  --burgundy:   #7D2A3C;
+  --burg-lt:    #F5E8EA;
+  --purple:     #5B3A7E;
+  --purple-lt:  #EDE8F5;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--sand);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(30, 74, 92, 0.97);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5vw;
+  height: 62px;
+  border-bottom: 2px solid var(--burgundy);
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.nav-logo span { color: var(--amber); }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--amber); }
+
+.nav-cta {
+  background: var(--amber);
+  color: var(--white) !important;
+  padding: 8px 18px;
+  border-radius: 2px;
+  font-weight: 600 !important;
+}
+
+.nav-cta:hover { background: #bc7a26; color: var(--white) !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: var(--teal);
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 62px 5vw 0;
+}
+
+/* textured background pattern */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 70% 30%, rgba(212,139,46,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(92,122,104,0.12) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* chalk-line grid — the signature element */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(255,255,255,0.03) 80px),
+    repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(255,255,255,0.03) 80px);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: var(--amber);
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 5vw, 62px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.12;
+  margin-bottom: 24px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--amber);
+}
+
+.hero-sub {
+  font-size: 17px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.78);
+  line-height: 1.7;
+  max-width: 540px;
+  margin-bottom: 40px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: var(--amber);
+  color: var(--white);
+  padding: 14px 28px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+
+.btn-primary:hover { background: #bc7a26; transform: translateY(-1px); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--white);
+  padding: 14px 28px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 2px;
+  transition: border-color 0.2s, color 0.2s;
+  display: inline-block;
+}
+
+.btn-secondary:hover { border-color: var(--amber); color: var(--amber); }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 36px;
+  left: 5vw;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,0.4);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero-scroll::before {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 36px;
+  background: rgba(255,255,255,0.25);
+}
+
+/* ── SECTION BASE ── */
+section {
+  padding: 96px 5vw;
+}
+
+.section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-label::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--amber);
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 700;
+  color: var(--teal);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.section-intro {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 620px;
+  margin-bottom: 52px;
+}
+
+/* chalk-dash rule */
+.chalk-dash {
+  display: block;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--amber) 0px, var(--amber) 12px,
+    transparent 12px, transparent 18px
+  );
+  opacity: 0.4;
+  margin: 16px 0 40px;
+  max-width: 120px;
+}
+
+/* ── PHILOSOPHY ── */
+.philosophy {
+  background: var(--white);
+}
+
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.philosophy-text p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.philosophy-text p strong {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.philosophy-pull {
+  background: var(--teal);
+  padding: 40px 36px;
+  position: relative;
+}
+
+.philosophy-pull::before {
+  content: '\201C';
+  font-family: 'Playfair Display', serif;
+  font-size: 80px;
+  color: var(--amber);
+  opacity: 0.5;
+  position: absolute;
+  top: 12px;
+  left: 28px;
+  line-height: 1;
+}
+
+.philosophy-pull blockquote {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-style: italic;
+  color: var(--white);
+  line-height: 1.55;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+  padding-top: 36px;
+}
+
+.philosophy-pull cite {
+  font-size: 11px;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.philosophy-values {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.value-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.value-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--amber);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+
+.value-item p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 0 !important;
+}
+
+.value-item p strong {
+  color: var(--teal);
+  font-weight: 600;
+  display: block;
+  font-size: 13px;
+}
+
+/* ── SERVICES ── */
+.services {
+  background: var(--sand);
+}
+
+.services-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--rule);
+}
+
+.service-card {
+  background: var(--white);
+  padding: 36px 32px 32px;
+  position: relative;
+  transition: transform 0.2s;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  z-index: 2;
+  box-shadow: 0 8px 32px rgba(30,74,92,0.12);
+}
+
+.service-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--teal-light);
+  line-height: 1;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.service-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--teal);
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.service-card p {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.service-deliverables {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--sand-dark);
+  padding-top: 16px;
+}
+
+.service-deliverables li {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+  padding-left: 14px;
+  position: relative;
+  margin-bottom: 4px;
+}
+
+.service-deliverables li::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  color: var(--amber);
+  font-size: 8px;
+  top: 4px;
+}
+
+.service-card.featured {
+  background: var(--teal);
+}
+
+.service-card.featured .service-number { color: rgba(255,255,255,0.15); }
+.service-card.featured h3 { color: var(--white); }
+.service-card.featured p { color: rgba(255,255,255,0.72); }
+.service-card.featured .service-deliverables { border-top-color: rgba(255,255,255,0.15); }
+.service-card.featured .service-deliverables li { color: rgba(255,255,255,0.65); }
+.service-card.featured .service-deliverables li::before { color: var(--amber); }
+
+/* ── TIERS (proposal structure) ── */
+.tiers {
+  background: var(--teal-light);
+}
+
+.tiers-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.tier-card {
+  background: var(--white);
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(30,74,92,0.07);
+}
+
+.tier-header {
+  background: var(--teal);
+  padding: 24px 24px 20px;
+}
+
+.tier-header.amber-bg { background: var(--amber); }
+.tier-header.sage-bg  { background: var(--sage);  }
+
+.tier-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 6px;
+}
+
+.tier-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.25;
+}
+
+.tier-body {
+  padding: 24px;
+}
+
+.tier-body p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.tier-includes {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+
+.tier-list {
+  list-style: none;
+  padding: 0;
+}
+
+.tier-list li {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 5px 0;
+  padding-left: 16px;
+  position: relative;
+  border-bottom: 1px solid var(--sand-dark);
+}
+
+.tier-list li:last-child { border-bottom: none; }
+
+.tier-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--sage);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tier-note {
+  margin-top: 16px;
+  font-size: 11px;
+  font-style: italic;
+  color: var(--amber);
+  font-weight: 500;
+}
+
+/* ── ACCESS ── */
+.access {
+  background: var(--white);
+}
+
+.access-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.access-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.access-card {
+  border-top: 3px solid var(--teal);
+  padding: 24px 20px;
+  background: var(--sand);
+}
+
+.access-card:nth-child(2) { border-top-color: var(--burgundy); }
+.access-card:nth-child(3) { border-top-color: var(--purple);  }
+.access-card:nth-child(4) { border-top-color: var(--sage); }
+
+.access-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.access-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+
+.access-card p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.access-note {
+  margin-top: 40px;
+  padding: 24px 28px;
+  background: var(--amber-lt);
+  border-left: 4px solid var(--amber);
+  max-width: 760px;
+}
+
+.access-note p {
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.75;
+}
+
+.access-note p strong { color: var(--teal); font-weight: 600; }
+
+/* ── WHO I WORK WITH ── */
+.clients {
+  background: var(--teal);
+}
+
+.clients-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.clients .section-label { color: var(--amber); }
+.clients .section-title { color: var(--white); }
+.clients .section-intro { color: rgba(255,255,255,0.72); }
+
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.client-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 28px 24px;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.client-card:hover { background: rgba(255,255,255,0.12); }
+
+.client-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.client-card p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.7;
+}
+
+/* ── CONTACT ── */
+.contact {
+  background: var(--sand);
+}
+
+.contact-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-inner .section-label { justify-content: center; }
+.contact-inner .section-label::before { display: none; }
+.contact-inner .section-title { text-align: center; }
+.contact-inner .section-intro { text-align: center; margin-left: auto; margin-right: auto; }
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 40px;
+  text-align: left;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  padding: 12px 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  border-radius: 2px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--teal);
+}
+
+.form-field textarea { resize: vertical; min-height: 120px; }
+
+.form-submit {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.form-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 16px;
+  font-style: italic;
+  text-align: center;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  padding: 40px 5vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--white);
+  font-weight: 600;
+}
+
+.footer-brand span { color: var(--amber); }
+
+.footer-links {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--amber); }
+
+.footer-copy {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .philosophy-grid,
+  .services-grid,
+  .tiers-grid,
+  .access-grid,
+  .clients-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .services-grid { gap: 0; background: transparent; }
+  .service-card { margin-bottom: 2px; }
+}
+
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .hero h1 { font-size: 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Annette M Roskam, Ed.D.<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#tiers">Approach</a></li>
+    <li><a href="#access">All Schools</a></li>
+    <li><a href="#clients">Who I Serve</a></li>
+    <li><a href="#contact" class="nav-cta">Start a Conversation</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Educational Consulting</div>
+    <h1>Where educators<br>grow <em>together.</em></h1>
+    <p class="hero-sub">Real professional growth is relational, incremental, and deeply contextual. I build genuine partnerships with districts, schools, and organizations — especially those without easy access to this kind of support — designing professional learning that fits your people, builds over time, and changes practice in ways that last.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start a Conversation</a>
+      <a href="#services" class="btn-secondary">Explore Services</a>
+    </div>
+  </div>
+  <div class="hero-scroll">scroll to explore</div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="philosophy">
+  <div class="philosophy-grid">
+    <div class="philosophy-text">
+      <div class="section-label">Philosophy</div>
+      <h2 class="section-title">Professional growth is built on trust, time, and the right conditions.</h2>
+      <span class="chalk-dash"></span>
+      <p>Most professional learning falls short not because educators don't care or the content is wrong, but because it was designed without knowing the people — the pressures teachers are carrying, the trust levels on teams, the history with past initiatives that didn't stick. Good learning starts with a relationship, not a curriculum.</p>
+      <p>Every engagement begins with <strong>listening before designing</strong>. What I learn about your school — your history, your educators, your real constraints — shapes everything we build together. The partnership grows from that foundation. And I plan for incremental change rather than dramatic overnight transformation, because that's how adults actually grow.</p>
+      <div class="philosophy-values">
+        <div class="value-item">
+          <div class="value-dot"></div>
+          <p><strong>Relationship before agenda</strong>I get to know your school before I design anything. The relationship is the foundation, not a pleasantry.</p>
+        </div>
+        <div class="value-item">
+          <div class="value-dot"></div>
+          <p><strong>Incremental and lasting</strong>Real change takes time. I design for the small, consistent shifts that compound into meaningful growth — not one-time events that fade.</p>
+        </div>
+        <div class="value-item">
+          <div class="value-dot"></div>
+          <p><strong>Access for every school</strong>Great professional learning shouldn't be a large-district privilege. I've built delivery models that make this work available to small schools, rural districts, and under-resourced communities.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="philosophy-pull">
+        <blockquote>"Every school has the capacity to grow. My job is to help you find it — and then get out of the way."</blockquote>
+        <cite>Annette M Roskam, Ed.D., Educational Consultant</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="section-label">Core Services</div>
+    <h2 class="section-title">Where I do my best work with you.</h2>
+    <p class="section-intro">Whether you're looking for a single workshop or a year-long partnership, there's a way to work together that fits. Each service can stand on its own or connect into a full arc — you choose the depth and pace that makes sense for your school right now.</p>
+    <span class="chalk-dash"></span>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <h3>Landscape &amp; Conditions Analysis</h3>
+        <p>Before designing professional learning, I learn your school or district from the inside. A conditions analysis gives us shared, documented understanding of what your educators need — and why.</p>
+        <ul class="service-deliverables">
+          <li>Stakeholder interviews and surveys</li>
+          <li>Data synthesis and prioritization</li>
+          <li>Written findings and strategic recommendations</li>
+          <li>Foundation for all subsequent design work</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">02</div>
+        <h3>Scope of Work &amp; Learning Arc Design</h3>
+        <p>A year-long or multi-session professional learning sequence — built on your analysis, aligned to your strategic priorities, sequenced for how adults actually learn and change practice.</p>
+        <ul class="service-deliverables">
+          <li>Sequenced learning arc with rationale</li>
+          <li>Session-by-session design framework</li>
+          <li>Facilitator guides and participant materials</li>
+          <li>Implementation and logistics roadmap</li>
+        </ul>
+      </div>
+
+      <div class="service-card featured">
+        <div class="service-number">03</div>
+        <h3>Professional Learning Facilitation</h3>
+        <p>Design and delivery of shared professional learning for teacher and leader teams. Full-day, half-day, virtual, and multi-session formats. Every session is designed with the same rigor I'd apply to a year-long arc.</p>
+        <ul class="service-deliverables">
+          <li>Full-day and half-day workshop formats</li>
+          <li>Virtual and in-person delivery</li>
+          <li>PLC and department work time facilitation</li>
+          <li>Embedded reflection and application tools</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">04</div>
+        <h3>Instructional &amp; Leadership Coaching</h3>
+        <p>Structured coaching engagements for individual educators and leadership teams — outcome-anchored, evidenced-based, and designed to produce lasting changes in practice, not just awareness.</p>
+        <ul class="service-deliverables">
+          <li>Individual coaching packages (6- and 12-session)</li>
+          <li>Team and group coaching engagements</li>
+          <li>Coaching arc design with documented outcomes</li>
+          <li>Leadership team coaching and advisory</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">05</div>
+        <h3>Retainer &amp; Ongoing Advisory</h3>
+        <p>A defined monthly partnership for districts and organizations sustaining multi-year learning initiatives. Not open-ended support — a structured relationship with documented deliverables and clear outcomes.</p>
+        <ul class="service-deliverables">
+          <li>Monthly leadership advisory sessions</li>
+          <li>Program oversight and progress reviews</li>
+          <li>Responsive strategic advisory</li>
+          <li>Quarterly impact summaries</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">06</div>
+        <h3>Digital Courses &amp; Resources</h3>
+        <p>Asynchronous professional learning modules, facilitation toolkits, and downloadable frameworks — available for individual educators and licensed for district-wide use.</p>
+        <ul class="service-deliverables">
+          <li>Self-paced professional learning modules</li>
+          <li>Facilitation toolkits and frameworks</li>
+          <li>District cohort and team licensing</li>
+          <li>Hybrid async + live debrief formats</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TIERS / PROPOSAL APPROACH -->
+<section class="tiers" id="tiers">
+  <div class="tiers-inner">
+    <div class="section-label">Engagement Structure</div>
+    <h2 class="section-title">Choose the depth that fits your context.</h2>
+    <p class="section-intro">Every proposal includes three options — because schools are at different places, and the depth of our partnership should fit your context and capacity, not just your budget. All three tiers are built with the same care and intention. The difference is scope, not quality.</p>
+    <span class="chalk-dash"></span>
+    <div class="tiers-grid">
+
+      <div class="tier-card">
+        <div class="tier-header" style="background: var(--burgundy);">
+          <div class="tier-label">Option One</div>
+          <h3>Design &amp;<br>Planning</h3>
+        </div>
+        <div class="tier-body">
+          <p>You receive a fully developed professional learning design, ready to implement internally. Ideal for organizations with strong in-house facilitation capacity.</p>
+          <div class="tier-includes">Typically includes</div>
+          <ul class="tier-list">
+            <li>Conditions analysis (if needed)</li>
+            <li>Complete learning arc design</li>
+            <li>Session guides and materials</li>
+            <li>Implementation recommendations</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tier-card">
+        <div class="tier-header amber-bg">
+          <div class="tier-label">Option Two</div>
+          <h3>Design +<br>Delivery</h3>
+        </div>
+        <div class="tier-body">
+          <p>Everything in Option One, plus I facilitate all sessions. You experience the learning as a participant and organizational leader — not as a facilitator.</p>
+          <div class="tier-includes">Everything in Option One, plus</div>
+          <ul class="tier-list">
+            <li>Facilitation of all sessions</li>
+            <li>Post-session reflection tools</li>
+            <li>60-day progress check-in</li>
+            <li>Participant follow-up resources</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tier-card">
+        <div class="tier-header sage-bg">
+          <div class="tier-label">Option Three</div>
+          <h3>Full Implementation<br>Partnership</h3>
+        </div>
+        <div class="tier-body">
+          <p>The deepest engagement — design, delivery, and an embedded coaching and review cycle that ensures the learning actually changes practice and builds durable internal capacity.</p>
+          <div class="tier-includes">Everything in Option Two, plus</div>
+          <ul class="tier-list">
+            <li>Classroom observation &amp; coaching cycle</li>
+            <li>Quarterly program reviews</li>
+            <li>Year-end impact report</li>
+            <li>Recommendations for year two</li>
+          </ul>
+          <div class="tier-note">This tier is designed for lasting change — and for the data to prove it.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ACCESS MODELS -->
+<section class="access" id="access">
+  <div class="access-inner">
+    <div class="section-label">Access &amp; Affordability</div>
+    <h2 class="section-title">Every school deserves this — not just the well-resourced ones.</h2>
+    <p class="section-intro">Some of the most committed educators I've worked with are in the smallest, most under-resourced schools. I've built specific models for those schools — so that access to thoughtful, expert-led professional learning doesn't depend on how large your operating budget is.</p>
+    <span class="chalk-dash"></span>
+    <div class="access-grid">
+
+      <div class="access-card">
+        <div class="access-icon">🤝</div>
+        <h3>Consortium Model</h3>
+        <p>Three to five districts or schools share a facilitation day. You each receive the same expert-led experience at a proportional investment — typically a fraction of a single-district engagement fee.</p>
+      </div>
+
+      <div class="access-card">
+        <div class="access-icon">💻</div>
+        <h3>Virtual Delivery</h3>
+        <p>High-impact virtual sessions eliminate travel cost entirely — and open access to rural and geographically dispersed schools that would otherwise absorb significant travel expense on top of facilitation fees.</p>
+      </div>
+
+      <div class="access-card">
+        <div class="access-icon">📦</div>
+        <h3>Modular / Hybrid</h3>
+        <p>A self-paced asynchronous module paired with one live virtual debrief session provides a complete, transferable professional learning experience — sized for modest PD budgets without sacrificing depth.</p>
+      </div>
+
+      <div class="access-card">
+        <div class="access-icon">📅</div>
+        <h3>Micro-Retainer</h3>
+        <p>A monthly advisory partnership designed for small schools — a defined scope, one monthly session, async support, and access to resource materials. An ongoing relationship at a scale that fits your budget.</p>
+      </div>
+
+    </div>
+    <div class="access-note">
+      <p><strong>Need help with funding?</strong> Many of the schools I work with use Title II, Title IV, or foundation grants to fund professional learning. I'm happy to help you draft grant-friendly language describing our engagement — it's one of the most practical ways I can help remove a barrier that shouldn't be there in the first place.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHO I WORK WITH -->
+<section class="clients" id="clients">
+  <div class="clients-inner">
+    <div class="section-label">Who I Serve</div>
+    <h2 class="section-title">The organizations I do my best work with.</h2>
+    <p class="section-intro">I've worked with large urban districts and tiny rural schools, well-funded organizations and those cobbling together grant dollars. What they share is a genuine commitment to their educators. That's what I look for in a partnership — not the size of the budget.</p>
+    <span class="chalk-dash" style="background: repeating-linear-gradient(90deg, var(--amber) 0px, var(--amber) 12px, transparent 12px, transparent 18px); opacity:0.5;"></span>
+    <div class="clients-grid">
+
+      <div class="client-card">
+        <h3>K–12 School Districts</h3>
+        <p>Urban, suburban, and rural districts working on instructional improvement, teacher development, curriculum implementation, literacy initiatives, and leadership capacity.</p>
+      </div>
+
+      <div class="client-card">
+        <h3>Independent &amp; Charter Schools</h3>
+        <p>Schools building or rebuilding their professional learning culture — often with limited PD budgets and significant educator development needs. Consortium and modular models are often the right fit here.</p>
+      </div>
+
+      <div class="client-card">
+        <h3>Educational Organizations &amp; Nonprofits</h3>
+        <p>Regional educational agencies, literacy organizations, curriculum publishers, ed-tech companies, and nonprofits that need expert facilitation, content design, or organizational professional learning support.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-label">Start a Conversation</div>
+    <h2 class="section-title">Every partnership starts with a real conversation.</h2>
+    <p class="section-intro">Tell me a little about your school and what you're working on — or what's making it hard. There's no pitch and no obligation. I just want to understand your context and see if there's a way I can genuinely help.</p>
+    <span class="chalk-dash" style="margin: 0 auto 40px;"></span>
+
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="Full name">
+        </div>
+        <div class="form-field">
+          <label for="role">Your Role</label>
+          <input type="text" id="role" placeholder="Title / Position">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="org">Organization</label>
+          <input type="text" id="org" placeholder="School or district name">
+        </div>
+        <div class="form-field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="your@email.edu">
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="interest">Primary Interest</label>
+        <select id="interest">
+          <option value="">Select a service area…</option>
+          <option>Landscape &amp; Conditions Analysis</option>
+          <option>Professional Learning Design</option>
+          <option>Professional Learning Facilitation</option>
+          <option>Instructional / Leadership Coaching</option>
+          <option>Ongoing Retainer / Advisory</option>
+          <option>Digital Courses &amp; Resources</option>
+          <option>Not sure yet — I'd like to talk</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="message">Tell me about your context</label>
+        <textarea id="message" placeholder="What's your school working on? What's getting in the way? What would feel like a win? There's no wrong answer — just tell me what's on your mind."></textarea>
+      </div>
+      <div class="form-submit">
+        <a href="mailto:annette@roskamconsulting.org" class="btn-primary">Send Your Message</a>
+      </div>
+      <p class="form-note">Prefer to just send a quick email? <strong>annette@roskamconsulting.org</strong> — I read and respond to every message personally.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Annette M Roskam, Ed.D.<span>.</span></div>
+  <div class="footer-links">
+    <a href="#philosophy">Philosophy</a>
+    <a href="#services">Services</a>
+    <a href="#tiers">Approach</a>
+    <a href="#access">Access Models</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Annette M Roskam, Ed.D. Educational Consulting</div>
+</footer>
+
+</body>
+</html>
